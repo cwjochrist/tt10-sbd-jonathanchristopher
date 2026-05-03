@@ -1,11 +1,11 @@
 :root {
-  color-scheme: only light;
-  --bg: #f5efe3;
-  --ink: #1b1812;
-  --accent: #c54f2f;
-  --accent-2: #0b5345;
-  --paper: #ffffff;
-  --shadow: rgba(23, 18, 11, 0.12);
+  color-scheme: dark;
+  --bg: #0f0f14;
+  --ink: #f4f1ea;
+  --accent: #f0a33a;
+  --accent-2: #64c7b6;
+  --paper: #1b1c23;
+  --shadow: rgba(0, 0, 0, 0.4);
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
 }
 
@@ -15,7 +15,11 @@
 
 body {
   margin: 0;
-  background: radial-gradient(circle at top, #fff3d9 0%, #f7e7c2 45%, #e8d3a6 100%);
+  background: url("/pagewall.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--ink);
 }
 
@@ -27,29 +31,6 @@ body {
   gap: 32px;
   position: relative;
   overflow-x: hidden;
-}
-
-.page::before,
-.page::after {
-  content: "";
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: rgba(197, 79, 47, 0.18);
-  filter: blur(0);
-  z-index: 0;
-}
-
-.page::before {
-  top: -120px;
-  right: -80px;
-}
-
-.page::after {
-  bottom: -140px;
-  left: -100px;
-  background: rgba(11, 83, 69, 0.18);
 }
 
 .page > * {
@@ -105,11 +86,11 @@ body {
 }
 
 .pulse.loading {
-  background: #d98c3a;
+  background: #f0a33a;
 }
 
 .pulse.error {
-  background: #c22d2d;
+  background: #ff6b6b;
 }
 
 .panel {
@@ -153,8 +134,9 @@ textarea {
   font: inherit;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  background: #fffdf6;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #121318;
+  color: var(--ink);
 }
 
 textarea {
@@ -166,7 +148,7 @@ button {
   cursor: pointer;
   border: none;
   background: var(--accent);
-  color: #fff;
+  color: #1b1306;
   padding: 12px 18px;
   border-radius: 999px;
   font-weight: 600;
@@ -189,7 +171,7 @@ button:disabled {
 button.ghost {
   background: transparent;
   color: var(--accent-2);
-  border: 1px solid rgba(11, 83, 69, 0.3);
+  border: 1px solid rgba(100, 199, 182, 0.4);
 }
 
 .welcome {
@@ -204,7 +186,7 @@ button.ghost {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: rgba(27, 24, 18, 0.6);
+  color: rgba(244, 241, 234, 0.6);
 }
 
 .value {
@@ -216,16 +198,30 @@ button.ghost {
 .list {
   display: grid;
   gap: 16px;
+  padding: 8px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 45%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.03), transparent 55%);
+  border-radius: 20px;
 }
 
 .message {
-  background: #fff9ee;
-  border-radius: 16px;
+  background-color: #1b1613;
+  background-image: linear-gradient(
+      rgba(15, 15, 20, 0.72),
+      rgba(15, 15, 20, 0.72)
+    ),
+    url("/wall.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 12px;
   padding: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: grid;
   gap: 10px;
   animation: fadeUp 0.4s ease both;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
 }
 
 .message p {
@@ -254,20 +250,20 @@ button.ghost {
 .delete {
   justify-self: start;
   background: transparent;
-  color: #a43535;
-  border: 1px solid rgba(164, 53, 53, 0.4);
+  color: #ff8e8e;
+  border: 1px solid rgba(255, 142, 142, 0.4);
 }
 
 .empty {
   padding: 24px;
   text-align: center;
-  color: rgba(27, 24, 18, 0.6);
+  color: rgba(244, 241, 234, 0.6);
 }
 
 .hint {
   margin: 12px 0 0;
   font-size: 0.9rem;
-  color: rgba(27, 24, 18, 0.6);
+  color: rgba(244, 241, 234, 0.6);
 }
 
 @keyframes pulse {

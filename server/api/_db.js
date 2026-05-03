@@ -46,3 +46,32 @@ const messageSchema = new mongoose.Schema(
 export function getMessageModel() {
   return mongoose.models.Message || mongoose.model("Message", messageSchema);
 }
+
+const userSchema = new mongoose.Schema(
+  {
+    username: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 32,
+      unique: true
+    },
+    usernameLower: {
+      type: String,
+      required: true,
+      unique: true,
+      index: true
+    },
+    passwordHash: {
+      type: String,
+      required: true
+    }
+  },
+  {
+    timestamps: true
+  }
+);
+
+export function getUserModel() {
+  return mongoose.models.User || mongoose.model("User", userSchema);
+}

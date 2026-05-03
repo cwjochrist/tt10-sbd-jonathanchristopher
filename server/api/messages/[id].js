@@ -1,9 +1,10 @@
 import connectToDatabase, { getMessageModel } from "../_db.js";
+import { getAuthPayload } from "../_auth.js";
 
 const setCors = (res) => {
   res.setHeader("Access-Control-Allow-Origin", process.env.CLIENT_ORIGIN || "*");
   res.setHeader("Access-Control-Allow-Methods", "DELETE,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
 };
 
 export default async function handler(req, res) {
@@ -18,6 +19,11 @@ export default async function handler(req, res) {
   }
 
   try {
+    const authPayload = getAuthPayload(req);
+    if (!authPayload) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+
     await connectToDatabase();
     const Message = getMessageModel();
     const { id } = req.query;

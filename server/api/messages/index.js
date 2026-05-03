@@ -1,9 +1,10 @@
 import connectToDatabase, { getMessageModel } from "../_db.js";
+import { cleanMessage, getAuthPayload } from "../_auth.js";
 
 const setCors = (res) => {
   res.setHeader("Access-Control-Allow-Origin", process.env.CLIENT_ORIGIN || "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
 };
 
 export default async function handler(req, res) {
@@ -15,6 +16,11 @@ export default async function handler(req, res) {
 
   await connectToDatabase();
   const Message = getMessageModel();
+  const authPayload = getAuthPayload(req);
+
+  if (!authPayload) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
 
   if (req.method === "GET") {
     try {
@@ -34,14 +40,19 @@ export default async function handler(req, res) {
   if (req.method === "POST") {
     try {
       const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
-      const { username, text } = body || {};
-      if (!username || !text) {
-        return res.status(400).json({ error: "username and text are required" });
+      const { text } = body || {};
+      const cleanText = cleanMessage(text);
+      if (!cleanText) {
+        return res.status(400).json({ error: "text is required" });
+      }
+
+      if (cleanText.length > 500) {
+        return res.status(400).json({ error: "Message is too long" });
       }
 
       const message = await Message.create({
-        username: String(username).trim(),
-        text: String(text).trim()
+        username: String(authPayload.username).trim(),
+        text: cleanText
       });
 
       return res.status(201).json(message);

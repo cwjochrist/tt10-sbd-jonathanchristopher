@@ -4,7 +4,7 @@ A simple open forum chat app built with React (Vite) and Express + MongoDB. It s
 
 ## Features
 - Create, read, delete chat messages
-- Simple login (username stored in browser)
+- Register/login with username + password
 - Open forum style with no content filtering
 
 ## Tech Stack
@@ -21,6 +21,7 @@ npm install
 ```
 
 Create a `.env` file in `server/` based on `.env.example` and set your MongoDB Atlas URI.
+Also set `JWT_SECRET` to a long random value.
 
 Run the server:
 
